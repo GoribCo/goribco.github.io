@@ -1,1 +1,682 @@
-<!doctype html><title>GoribCo</title><h1>Hello from GoribCo</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoribCo: free websites, games and developer tools</title>
+<meta name="description" content="GoribCo makes free things for the web: places to read and learn, small games for one phone, and building blocks for developers.">
+<meta name="theme-color" content="#ffbf1f">
+<link rel="canonical" href="https://goribco.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goribco.github.io/">
+<meta property="og:title" content="GoribCo">
+<meta property="og:description" content="Gorib means poor. So we make things that cost nothing.">
+<meta property="og:image" content="https://goribco.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/baloo-da-2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Fonts are self-hosted (SIL Open Font License) so no visitor data goes to a font CDN. */
+@font-face { font-family: "Baloo Da 2"; font-weight: 500 800; font-display: swap; src: url(fonts/baloo-da-2-latin.woff2) format("woff2"); }
+@font-face { font-family: "Baloo Da 2"; font-weight: 500 800; font-display: swap; src: url(fonts/baloo-da-2-bengali.woff2) format("woff2"); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+@font-face { font-family: "Hind Siliguri"; font-weight: 400; font-display: swap; src: url(fonts/hind-siliguri-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Hind Siliguri"; font-weight: 600; font-display: swap; src: url(fonts/hind-siliguri-600-latin.woff2) format("woff2"); }
+
+:root {
+  --marigold: #ffbf1f;
+  --navy: #17203a;
+  --crimson: #b3203a;
+  --felt: #0e4231;
+  --page: #ffffff;
+  --ink: #17203a;
+  --dim: #56607a;
+  --line: #cfd6e4;
+  --accent: #b3203a;
+  --display: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --body: "Hind Siliguri", "Baloo Da 2", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #10182b; --ink: #eef1f7; --dim: #a9b4cc; --line: #33405f; --accent: #f0899a; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.125rem/1.55 var(--body); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; }
+h3 { font-size: 1.75rem; line-height: 1.1; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
+a:hover { text-decoration-thickness: .16em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+html:not(.js) .needs-js { display: none; }
+.js .more { display: none; }
+.skip { position: absolute; left: -999px; z-index: 5; padding: .6rem 1rem; background: var(--navy); color: #fff; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+.button { display: inline-block; padding: .55rem 1.35rem .5rem; border-radius: 99px; background: var(--accent); color: var(--page); font: 700 1.125rem/1.4 var(--display); text-decoration: none; }
+.button:hover { text-decoration: underline; text-decoration-thickness: .1em; }
+.button:active { transform: translateY(1px); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+.status { font-weight: 600; color: var(--accent); }
+
+/* Hero: the tray of caps */
+.hero { position: relative; overflow: hidden; min-height: max(40rem, min(100svh, 54rem)); background: var(--marigold); color: var(--navy); }
+.top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding: 1.1rem var(--gutter); }
+.logo { font: 800 1.75rem/1 var(--display); text-decoration: none; }
+.top nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); font-weight: 600; }
+.top nav a { padding: .4rem 0; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.hero-copy { width: min(47%, 42rem); margin: clamp(2rem, 11vh, 7rem) 0 0 var(--gutter); }
+h1 { font-size: clamp(2.9rem, 6vw, 5.5rem); line-height: .94; letter-spacing: -.02em; }
+.hero-copy p { max-width: 29rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.45; }
+.caps { margin: 0; padding: 0; list-style: none; }
+.cap { position: absolute; left: 0; top: 0; z-index: 1; display: block; border-radius: 50%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; will-change: transform; }
+.cap:active { cursor: grabbing; }
+.cap:focus-visible { border-radius: 50%; outline-width: 4px; outline-offset: 2px; }
+.cap-svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cap-svg text { font: 700 14.5px var(--display); fill: #fff; text-anchor: middle; }
+
+section { padding: clamp(4rem, 9vw, 7.5rem) var(--gutter); }
+.intro { max-width: 38rem; margin-top: .75rem; font-size: 1.25rem; line-height: 1.45; }
+
+/* Read and learn */
+.reads { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.read { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.25rem clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+.read h3 { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+.read .about { margin: .6rem 0 1.4rem; max-width: 34rem; }
+.sample { align-self: center; display: flex; flex-wrap: wrap; gap: .1em .7em; padding: 0; list-style: none; font: 600 clamp(1.4rem, 2.5vw, 2.1rem)/1.35 var(--display); color: var(--accent); }
+
+/* Games */
+.games { background: var(--felt); color: #fff; --accent: var(--marigold); --page: var(--navy); }
+.game-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.5rem; margin-top: clamp(2rem, 5vw, 4rem); }
+.game { display: flex; flex-direction: column; align-items: flex-start; }
+.game > .art { width: 8.5rem; height: 8.5rem; margin-bottom: 1rem; }
+.game .about { margin: .4rem 0 .5rem; }
+.game .players { margin-bottom: 1.25rem; font-weight: 600; color: var(--marigold); }
+.game .actions { margin-top: auto; }
+
+/* Code */
+.code-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(2rem, 5vw, 4rem); }
+.lead-package { align-self: start; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 1.75rem; background: #1f3f7a; color: #fff; --accent: var(--marigold); --page: var(--navy); }
+.lead-package h3 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.lead-package .about { margin: .6rem 0 1.5rem; font-size: 1.25rem; line-height: 1.45; }
+.lead-package .actions + .actions { margin-top: 1.1rem; }
+.package + .package { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.package .about { margin: .4rem 0 .6rem; }
+
+/* About */
+.name { display: grid; grid-template-columns: auto minmax(0, 36rem); align-items: center; gap: 1.5rem clamp(2rem, 7vw, 7rem); background: var(--crimson); color: #fff; }
+.name .word { font: 800 clamp(6rem, 19vw, 16rem)/1.15 var(--display); color: var(--marigold); }
+.name p { margin-top: 1rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding: 2rem var(--gutter); background: var(--navy); color: #fff; }
+
+/* Project details */
+dialog { width: min(36rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.75rem; background: var(--page); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: rgb(23 32 58 / .72); }
+.sheet { padding: clamp(1.5rem, 5vw, 2.5rem); }
+.sheet-head { display: flex; align-items: center; gap: 1.25rem; padding-right: 2.5rem; }
+.sheet-head .cap-svg { flex: none; width: 6.5rem; height: 6.5rem; }
+.sheet h2 { font-size: clamp(2rem, 7vw, 2.75rem); }
+.sheet .about { margin: 1.25rem 0; font-size: 1.2rem; }
+.sheet .players { margin: -.75rem 0 1.25rem; font-weight: 600; color: var(--accent); }
+.sheet h4 { margin: 0 0 .35rem; font: 700 1.2rem/1.3 var(--display); }
+.sheet ul, .sheet ol { padding-left: 1.3rem; }
+.sheet li + li { margin-top: .3rem; }
+.sheet .actions { margin-top: 1.5rem; }
+.sheet .details-link { display: none; }
+.close { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; padding: .75rem; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.close:hover { background: var(--line); }
+.close svg { display: block; width: 100%; height: 100%; }
+dialog[open] .sheet-head .cap-svg { animation: land .45s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes land { from { transform: rotate(-120deg) scale(.5); } }
+
+@media (max-width: 72rem) { .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 56rem) {
+  .read, .code-grid { grid-template-columns: minmax(0, 1fr); }
+  .name { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  .hero { min-height: 0; padding-bottom: 29rem; }
+  html:not(.js) .hero { padding-bottom: 4rem; }
+  .hero-copy { width: auto; margin: 1.75rem var(--gutter) 0; }
+  .hero-copy p { margin-top: 1rem; }
+  .game-list { grid-template-columns: minmax(0, 1fr); }
+  .game { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .game > * { grid-column: 2; }
+  .actions { column-gap: 1rem; }
+  .game .actions { grid-column: 1 / -1; }
+  .game > .art { grid-column: 1; grid-row: 1 / 4; width: 5.5rem; height: 5.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  dialog[open] .sheet-head .cap-svg { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#learn">Skip to projects</a>
+
+<!-- One drawing per project. The same drawing is used on its cap and in its section. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="art-gorib-tech" viewBox="-52 -54 104 108"><path fill="#fff" d="M28.7 50.0L10.1 50.0L10.1 -4.5L9.6 -10.6L8.4 -15.6L6.3 -19.6L3.2 -22.4L-1.0 -24.1L-4.8 -24.7L-8.3 -24.6L-12.0 -24.0L-15.1 -22.7L-17.6 -20.8L-19.5 -18.3L-21.2 -13.4L-14.6 -12.5L-8.8 -10.4L-4.0 -7.2L-2.0 -5.2L-0.3 -2.9L1.0 -0.3L1.9 2.6L2.7 9.1L2.5 13.0L1.7 16.5L0.5 19.8L-1.1 22.6L-3.3 25.2L-7.3 28.4L-10.4 30.1L-15.8 32.1L-21.8 33.2L-28.6 33.6L-34.2 33.3L-40.0 32.4L-40.0 17.1L-28.6 17.6L-23.0 17.1L-20.2 16.2L-18.1 14.8L-16.7 12.9L-16.0 10.6L-16.0 7.9L-16.7 5.6L-18.1 3.7L-20.2 2.3L-23.0 1.4L-26.5 0.9L-39.6 0.9L-39.4 -12.7L-38.7 -16.9L-37.6 -20.9L-35.0 -26.4L-32.7 -29.8L-28.5 -34.2L-25.3 -36.5L-19.9 -39.1L-15.9 -40.1L-11.5 -40.6L-4.9 -40.4L-1.1 -39.7L3.9 -37.7L6.7 -35.8L10.1 -32.0L10.1 -50.0L28.7 -50.0L28.7 -39.3L40.0 -39.3L40.0 -24.4L28.7 -24.4Z"/></symbol>
+  <symbol id="art-writers-club" viewBox="0 0 64 64"><g transform="rotate(38 32 32)"><path fill="#fff" d="M22 6h20v10H22zM20 19h24l3 14-15 27-15-27z"/><path stroke="#7a2f8f" stroke-width="3" stroke-linecap="round" d="M32 57V39"/><circle cx="32" cy="36" r="4" fill="#7a2f8f"/></g></symbol>
+  <symbol id="art-lexora" viewBox="0 0 64 64"><path fill="#ffbf1f" d="M28 24h30a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-3v9l-10-9H28a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z"/><path fill="#fff" d="M6 4h32a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H20L9 44V34H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/><path fill="none" stroke="#3d46c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m15 27 7-17 7 17M18 21h8"/></symbol>
+  <symbol id="art-cap-flick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#ffbf1f" stroke-width="5"/><circle cx="32" cy="32" r="16" fill="none" stroke="#ffbf1f" stroke-width="5"/><circle cx="32" cy="32" r="6" fill="#fff"/></symbol>
+  <symbol id="art-dice-race" viewBox="0 0 64 64"><path fill="#ffbf1f" d="M17 38h30L32 63z"/><path stroke="#b86e00" stroke-width="2" d="m24 39 13 15M40 39 27 54"/><circle cx="32" cy="10" r="9" fill="#8ee0ff"/><circle cx="23" cy="27" r="12" fill="#fff"/><circle cx="41" cy="27" r="12" fill="#ffb3cf"/></symbol>
+  <symbol id="art-jutai" viewBox="0 0 64 64"><g transform="translate(32 32) rotate(25) scale(.62)"><path fill="#38bdf8" stroke="#0c4a6e" stroke-width="3" d="M0-50C17-50 21-32 19-14 17 2 14 12 15 28 16 44 10 50 0 50S-16 44-15 28C-14 12-17 2-19-14-21-32-17-50 0-50Z"/><path d="M-17-6 0-26 17-6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+  <symbol id="art-lucky-ludu" viewBox="0 0 64 64"><g transform="rotate(-10 32 32)"><rect x="7" y="7" width="50" height="50" rx="11" fill="#fff"/><g fill="#17203a"><circle cx="20" cy="18" r="5"/><circle cx="20" cy="32" r="5"/><circle cx="20" cy="46" r="5"/><circle cx="44" cy="18" r="5"/><circle cx="44" cy="32" r="5"/><circle cx="44" cy="46" r="5"/></g></g></symbol>
+  <symbol id="art-bokoui" viewBox="0 0 64 64"><rect x="4" y="8" width="38" height="30" rx="7" fill="#fff"/><rect x="22" y="26" width="38" height="30" rx="15" fill="#ffbf1f"/><circle cx="45" cy="41" r="10" fill="#1f3f7a"/></symbol>
+  <symbol id="art-bokojs" viewBox="0 0 64 64"><g fill="#fff"><rect x="6" y="6" width="52" height="14" rx="4"/><rect x="6" y="25" width="52" height="14" rx="4"/><rect x="6" y="44" width="52" height="14" rx="4"/></g><g fill="#b3203a"><circle cx="15" cy="13" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="15" cy="51" r="3"/></g></symbol>
+  <symbol id="art-bokolib" viewBox="0 0 64 64"><path fill="#ffbf1f" d="M22 14V9a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v5h-6v-4h-8v4z"/><path fill="#fff" d="M8 14h48a5 5 0 0 1 5 5v13H3V19a5 5 0 0 1 5-5zM3 37h22v6h14v-6h22v16a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/></symbol>
+  <symbol id="art-bokotype" viewBox="0 0 64 64"><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 8.6" d="M10 22V10h44v12M32 10v46M22 56h20"/></symbol>
+</svg>
+
+<div class="hero" id="top">
+  <header class="top">
+    <a class="logo" href="#top">GoribCo</a>
+    <nav aria-label="Sections">
+      <a href="#learn">Learn</a>
+      <a href="#games">Games</a>
+      <a href="#code">Code</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+  <div class="hero-copy">
+    <h1>Gorib means poor. So we make things that cost nothing.</h1>
+    <p>Places to read and learn, small games, and building blocks for developers. <span class="needs-js">Each bottle cap is a project: tap one to look inside, or give it a flick.</span></p>
+  </div>
+  <ul class="caps" aria-label="All projects"></ul>
+</div>
+
+<!--
+  To add a project: copy an <article class="project">, give it a new id, a cap colour
+  and a label, and draw a <symbol id="art-{id}"> above. The cap in the hero and the
+  details window (#/{id}) are built from the article. `.more` shows in the details only.
+-->
+<main>
+<section id="learn">
+  <h2>Read and learn</h2>
+  <p class="intro">No accounts and no paywalls. Every site works on a phone.</p>
+  <div class="reads">
+
+    <article class="project read" id="writers-club" data-cap="#7a2f8f" data-label="Writer’s Club">
+      <div>
+        <h3>BTU Writer’s Club</h3>
+        <p class="about">Stories, poems, travel writing, guides and drama by international students at BTU Cottbus-Senftenberg, in the languages they were written in.</p>
+        <div class="more">
+          <h4>What’s inside</h4>
+          <ul>
+            <li>Writing in seven languages, with translations linked to each other</li>
+            <li>Browse by language or genre, or search across everything</li>
+            <li>New writing from the club’s weekly meetings</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://goribco.github.io/writers-club/">Start reading</a>
+          <a class="details-link needs-js" href="#/writers-club" aria-label="About BTU Writer’s Club">What’s inside</a>
+          <a class="source" href="https://github.com/GoribCo/writers-club" aria-label="BTU Writer’s Club source code">Source</a>
+        </div>
+      </div>
+      <ul class="sample" aria-label="Titles from the club">
+        <li lang="bn">নদী</li><li lang="de">Der Schlüssel</li><li lang="ja">初雪</li><li lang="es">Lunes de Mensa</li><li lang="ar" dir="rtl">غربة</li><li lang="fr">La boulangerie du coin</li><li>The Last Bus</li>
+      </ul>
+    </article>
+
+    <article class="project read" id="lexora" data-cap="#3d46c9" data-label="Lexora">
+      <div>
+        <h3>Lexora</h3>
+        <p class="about">Learn a language from Bengali, one short stage at a time. Choose German, Polish, Arabic or Italian.</p>
+        <div class="more">
+          <h4>What’s inside</h4>
+          <ul>
+            <li>Stages with vocabulary, grammar, dialogues and notes on culture</li>
+            <li>German goes from A1 to B1, the furthest so far</li>
+            <li>Polish, Arabic and Italian are starting out at A1</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://goribco.github.io/lexora/">Start learning</a>
+          <a class="details-link needs-js" href="#/lexora" aria-label="About Lexora">What’s inside</a>
+          <a class="source" href="https://github.com/GoribCo/lexora" aria-label="Lexora source code">Source</a>
+        </div>
+      </div>
+      <ul class="sample" aria-label="Languages you can learn">
+        <li lang="de">Deutsch</li><li lang="pl">Polski</li><li lang="ar" dir="rtl">العربية</li><li lang="it">Italiano</li>
+      </ul>
+    </article>
+
+    <!-- When gorib.tech is online: replace the status line with
+         <a class="button" href="https://gorib.tech/">Start reading</a> -->
+    <article class="project read" id="gorib-tech" data-cap="#b3203a" data-label="Gorib.tech">
+      <div>
+        <h3>Gorib.tech</h3>
+        <p class="about">A tech blog that starts with the problem, explains the idea in simple words, then goes into detail. Planned in English, Bangla, Spanish, Portuguese and Hindi.</p>
+        <div class="more">
+          <h4>What’s planned</h4>
+          <ul>
+            <li>Posts on one subject each, for beginners and experienced engineers</li>
+            <li>Series that put posts in order, as a path to a role or a skill</li>
+            <li>Questions at the end to check what you learned</li>
+            <li>Light pages, for phones on slow connections</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <span class="status">Opening soon</span>
+          <a class="details-link needs-js" href="#/gorib-tech" aria-label="About Gorib.tech">What’s planned</a>
+        </div>
+      </div>
+      <ul class="sample" aria-label="Topics">
+        <li>Databases</li><li>Networking</li><li>System design</li><li>Security</li><li>Frontend</li><li>AI</li><li>Hardware</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section id="games" class="games">
+  <h2>Games for one phone</h2>
+  <p class="intro">Open one in the browser and play. For the group games, pass the phone around.</p>
+  <div class="game-list">
+
+    <article class="project game" id="cap-flick" data-cap="#0e4231" data-label="Cap Flick">
+      <svg class="art" aria-hidden="true"><use href="#art-cap-flick"/></svg>
+      <h3>Cap Flick</h3>
+      <p class="about">Flick your bottle cap at the big circle. Stop inside it to score.</p>
+      <p class="players">2 to 6 players</p>
+      <div class="more">
+        <h4>How to play</h4>
+        <ol>
+          <li>Press on your cap, drag back and let go.</li>
+          <li>If it stops with its centre inside the big circle, you fill one of your score circles.</li>
+          <li>The first player to fill all their circles wins. Choose 6 to 12 circles.</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://goribco.github.io/cap-flick/" aria-label="Play Cap Flick">Play</a>
+        <a class="details-link needs-js" href="#/cap-flick" aria-label="How to play Cap Flick">How to play</a>
+        <a class="source" href="https://github.com/GoribCo/cap-flick" aria-label="Cap Flick source code">Source</a>
+      </div>
+    </article>
+
+    <article class="project game" id="dice-race" data-cap="#c2255c" data-label="Dice Race">
+      <svg class="art" aria-hidden="true"><use href="#art-dice-race"/></svg>
+      <h3>Dice Race</h3>
+      <p class="about">Roll, add it up and stack ice cream scoops. The biggest total wins.</p>
+      <p class="players">2 to 6 players</p>
+      <div class="more">
+        <h4>How to play</h4>
+        <ol>
+          <li>Take turns rolling the dice.</li>
+          <li>Add your roll to your running total, which goes in the next scoop on your cone.</li>
+          <li>When every cone is full, the highest total wins. Choose 3 to 15 scoops.</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://goribco.github.io/dice-race/" aria-label="Play Dice Race">Play</a>
+        <a class="details-link needs-js" href="#/dice-race" aria-label="How to play Dice Race">How to play</a>
+        <a class="source" href="https://github.com/GoribCo/dice-race" aria-label="Dice Race source code">Source</a>
+      </div>
+    </article>
+
+    <article class="project game" id="jutai" data-cap="#c2410c" data-label="Jutai">
+      <svg class="art" aria-hidden="true"><use href="#art-jutai"/></svg>
+      <h3>Jutai <span lang="bn">জুতাই</span></h3>
+      <p class="about">Someone spat out of the window. Give them a slap with your sandal before they get away.</p>
+      <p class="players">1 player</p>
+      <div class="more">
+        <h4>How to play</h4>
+        <ol>
+          <li>Watch the windows as you ride along.</li>
+          <li>When someone spits, tap them, tap the shoe button or press Space.</li>
+          <li>Be quick: you get less and less time to react as the round goes on.</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://goribco.github.io/jutai/" aria-label="Play Jutai">Play</a>
+        <a class="details-link needs-js" href="#/jutai" aria-label="How to play Jutai">How to play</a>
+        <a class="source" href="https://github.com/GoribCo/jutai" aria-label="Jutai source code">Source</a>
+      </div>
+    </article>
+
+    <article class="project game" id="lucky-ludu" data-cap="#0b6e78" data-label="Lucky Ludu">
+      <svg class="art" aria-hidden="true"><use href="#art-lucky-ludu"/></svg>
+      <h3>Lucky Ludu</h3>
+      <p class="about">Roll the dice and be the first to cover every number. Pure luck.</p>
+      <p class="players">2 to 6 players</p>
+      <div class="more">
+        <h4>How to play</h4>
+        <ol>
+          <li>Roll the dice and cover that number on your board.</li>
+          <li>If you covered one, roll again. If it was already covered, your turn ends.</li>
+          <li>The first player to cover the whole board wins. Choose 1 to 6 sets of numbers.</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://goribco.github.io/lucky-ludu/" aria-label="Play Lucky Ludu">Play</a>
+        <a class="details-link needs-js" href="#/lucky-ludu" aria-label="How to play Lucky Ludu">How to play</a>
+        <a class="source" href="https://github.com/GoribCo/lucky-ludu" aria-label="Lucky Ludu source code">Source</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="code">
+  <h2>Building blocks for developers</h2>
+  <p class="intro">The boko packages are TypeScript parts we reuse between projects, from the screen down to the server.</p>
+  <div class="code-grid">
+
+    <article class="project lead-package" id="bokoui" data-cap="#1f3f7a" data-label="bokoui">
+      <h3>bokoui</h3>
+      <p class="about">UI components for React, Vue and Expo in 20 design styles, each in light and dark. Switch style while the app is running.</p>
+      <div class="more">
+        <h4>What’s inside</h4>
+        <ul>
+          <li>About 50 React components, with Vue and Expo catching up</li>
+          <li>Built on Tailwind CSS v4; Expo needs no CSS</li>
+          <li>Every style is checked for colour contrast against WCAG 2.1 AA</li>
+          <li>Complete example apps for Next.js, Nuxt and Expo</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://goribco.github.io/bokoui/">See the demos</a>
+        <a class="details-link needs-js" href="#/bokoui" aria-label="About bokoui">What’s inside</a>
+        <a class="source" href="https://github.com/GoribCo/bokoui" aria-label="bokoui source code">Source</a>
+      </div>
+      <div class="actions">
+        <span>Go straight to:</span>
+        <a href="https://goribco.github.io/bokoui/react/">React</a>
+        <a href="https://goribco.github.io/bokoui/vue/">Vue</a>
+        <a href="https://goribco.github.io/bokoui/expo/">Expo</a>
+      </div>
+    </article>
+
+    <div>
+      <article class="project package" id="bokojs" data-cap="#17203a" data-label="bokojs">
+        <h3>bokojs</h3>
+        <p class="about">The parts every NestJS service needs: sign-in, database access, caching, health checks and rate limits.</p>
+        <div class="more">
+          <h4>What’s inside</h4>
+          <ul>
+            <li>JWT authentication and request context</li>
+            <li>Typed Prisma repositories and paging</li>
+            <li>Valkey, throttling, events, logging and health checks</li>
+            <li>One response and error format, documented in OpenAPI</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <span class="status">In development</span>
+          <a class="details-link needs-js" href="#/bokojs" aria-label="About bokojs">What’s inside</a>
+        </div>
+      </article>
+
+      <article class="project package" id="bokolib" data-cap="#4d5c14" data-label="bokolib">
+        <h3>bokolib</h3>
+        <p class="about">Small TypeScript utilities that work in any project, with no framework needed.</p>
+        <div class="more">
+          <h4>What’s inside</h4>
+          <ul>
+            <li>Short IDs, reference codes and slugs</li>
+            <li>Dates across time zones, and distances on a map</li>
+            <li>Secure random values in Node and the browser</li>
+            <li>A typed base for API clients</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <span class="status">In development</span>
+          <a class="details-link needs-js" href="#/bokolib" aria-label="About bokolib">What’s inside</a>
+        </div>
+      </article>
+
+      <article class="project package" id="bokotype" data-cap="#56607a" data-label="bokotype">
+        <h3>bokotype</h3>
+        <p class="about">The next package in the family. There is nothing to show yet.</p>
+        <div class="actions"><span class="status">Planned</span></div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section id="about" class="name">
+  <div class="word" lang="bn">গরিব</div>
+  <div>
+    <h2>Why we’re called poor</h2>
+    <p>Gorib is the Bengali word for “poor”. A lot of good things on the web sit behind a price, and someone who can’t pay is not less curious or less able. They just get less.</p>
+    <p>We make things for them first, and for everyone else too. The name says who should never be left out.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>GoribCo</span>
+  <a href="https://github.com/GoribCo">GoribCo on GitHub</a>
+</footer>
+
+<dialog aria-labelledby="sheet-title">
+  <button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M17 3 3 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+  <div class="sheet"></div>
+</dialog>
+
+<script>
+(() => {
+  const projects = [...document.querySelectorAll('.project')];
+  const hero = document.querySelector('.hero');
+  const list = document.querySelector('.caps');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Drawing a cap ---------- */
+  const crimp = (() => {            // a real crown cap has 21 teeth
+    let d = '';
+    for (let i = 0; i < 168; i++) {
+      const a = i / 168 * Math.PI * 2, r = 57.5 + 2.5 * Math.cos(a * 21);
+      d += (i ? 'L' : 'M') + (60 + r * Math.cos(a)).toFixed(1) + ' ' + (60 + r * Math.sin(a)).toFixed(1);
+    }
+    return d + 'Z';
+  })();
+  const capSvg = p => `<svg class="cap-svg" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="${crimp}" fill="${p.dataset.cap}"/><path d="${crimp}" fill="#000" opacity=".28"/>
+    <circle cx="60" cy="60" r="51" fill="${p.dataset.cap}"/>
+    <path d="M18 46A44.5 44.5 0 0 1 46 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <use href="#art-${p.id}" x="38" y="22" width="44" height="44"/>
+    <text x="60" y="84">${p.dataset.label}</text></svg>`;
+
+  /* ---------- Details window, addressed as #/{id} ---------- */
+  const dialog = document.querySelector('dialog');
+  const sheet = dialog.querySelector('.sheet');
+  let openedHere = false;
+
+  function route() {
+    const id = location.hash.startsWith('#/') && location.hash.slice(2);
+    const p = id && projects.find(x => x.id === id);
+    if (!p) { if (dialog.open) dialog.close(); return; }
+    sheet.innerHTML = `<div class="sheet-head">${capSvg(p)}<h2 id="sheet-title">${p.querySelector('h3').innerHTML}</h2></div>`;
+    for (const part of p.querySelectorAll('.about, .players, .more, .actions')) {
+      const copy = part.cloneNode(true);
+      copy.classList.remove('more');
+      sheet.append(copy);
+    }
+    document.title = p.dataset.label + ' by GoribCo';
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  const title = document.title;
+  dialog.addEventListener('close', () => {
+    document.title = title;
+    if (!location.hash.startsWith('#/')) return;
+    if (openedHere) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+    openedHere = false;
+  });
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (a && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey) openedHere = true;
+  });
+  addEventListener('hashchange', () => { if (!location.hash.startsWith('#/')) openedHere = false; route(); });
+
+  /* ---------- The tray ---------- */
+  const caps = projects.map((p, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a class="cap" href="#/${p.id}" aria-label="${p.dataset.label}" draggable="false">${capSvg(p)}</a>`;
+    list.append(li);
+    return { el: li.firstChild, x: 0, y: 0, vx: 0, vy: 0, tilt: [-9, 6, -4, 10, -7, 4, 8, -10, 5, -5, 7][i % 11], a: 0, va: 0, sx: 0, sy: 0 };
+  });
+  let W, H, R, topEdge, wall, held = null, frame = 0, last = 0, entry = null;
+
+  const draw = c => { c.el.style.transform = `translate(${c.x - R}px, ${c.y - R}px) rotate(${c.tilt + c.a}deg)`; };
+
+  function measure() {
+    const h = hero.getBoundingClientRect();
+    const t = hero.querySelector('.hero-copy').getBoundingClientRect();
+    W = h.width; H = h.height;
+    topEdge = hero.querySelector('.top').offsetHeight;
+    wall = { l: t.left - h.left, t: t.top - h.top, r: t.right - h.left + 8, b: t.bottom - h.top + 8 };
+  }
+
+  // Line the caps up in the free space: beside the headline, or below it on a phone.
+  function layout() {
+    measure();
+    const beside = W - wall.r > W * .35, pad = 14, n = caps.length;
+    const box = beside ? { x: wall.r + pad, y: topEdge, w: W - wall.r - pad * 2, h: H - topEdge - pad }
+                       : { x: pad, y: wall.b, w: W - pad * 2, h: H - wall.b - pad };
+    let cols = 1, step = 0;
+    for (let c = 2; c <= n; c++) {
+      const s = Math.min(box.w / c, box.h / Math.ceil(n / c));
+      if (s > step) { step = s; cols = c; }
+    }
+    R = Math.max(34, Math.min(76, step / 2.14));
+    const rows = Math.ceil(n / cols), gapX = Math.min(box.w / cols, R * 2.5), gapY = Math.min(box.h / rows, R * 2.4);
+    caps.forEach((c, i) => {
+      const row = Math.floor(i / cols), inRow = Math.min(cols, n - row * cols);
+      c.x = box.x + box.w / 2 + (i % cols - (inRow - 1) / 2) * gapX;
+      c.y = box.y + box.h / 2 + (row - (rows - 1) / 2) * gapY;
+      c.vx = c.vy = c.va = c.a = 0;
+      c.el.style.width = c.el.style.height = R * 2 + 'px';
+      draw(c);
+    });
+  }
+
+  function contain(c) {
+    const hit = (nx, ny, depth) => {
+      c.x += nx * depth; c.y += ny * depth;
+      const v = c.vx * nx + c.vy * ny;
+      if (v < 0) { c.vx -= 1.6 * v * nx; c.vy -= 1.6 * v * ny; c.va += (c.vx * ny - c.vy * nx) * .1; }
+    };
+    const px = Math.max(wall.l, Math.min(c.x, wall.r)), py = Math.max(wall.t, Math.min(c.y, wall.b));
+    const dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy);
+    if (d === 0) {                  // centre is inside the headline block: leave by the nearest open side
+      const right = wall.r - c.x, down = wall.b - c.y;
+      if (W - wall.r > R * 2 && right < down) hit(1, 0, right + R); else hit(0, 1, down + R);
+    } else if (d < R) hit(dx / d, dy / d, R - d);
+    if (c.x < R) hit(1, 0, R - c.x);
+    if (c.x > W - R) hit(-1, 0, c.x - W + R);
+    if (c.y < topEdge + R) hit(0, 1, topEdge + R - c.y);
+    if (c.y > H - R) hit(0, -1, c.y - H + R);
+  }
+
+  function collide(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, over = R * 2 - d;
+    if (over <= 0) return;
+    const nx = dx / d, ny = dy / d, wa = a === held ? 0 : b === held ? 1 : .5;
+    a.x -= nx * over * wa; a.y -= ny * over * wa;
+    b.x += nx * over * (1 - wa); b.y += ny * over * (1 - wa);
+    const v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (v >= 0) return;
+    const j = -1.85 * v;
+    a.vx -= j * nx * wa; a.vy -= j * ny * wa;
+    b.vx += j * nx * (1 - wa); b.vy += j * ny * (1 - wa);
+    const slide = ((b.vx - a.vx) * -ny + (b.vy - a.vy) * nx) * .15;
+    a.va += slide; b.va += slide;
+  }
+
+  function tick(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016);
+    last = now;
+    if (entry) {                    // the one opening move: caps slide in and stop in place
+      let moving = false;
+      caps.forEach((c, i) => {
+        const t = Math.max(0, Math.min(1, (now - entry.start - i * 45) / 900)), k = (1 - t) ** 3;
+        if (t < 1) moving = true;
+        c.a = -300 * k;
+        c.el.style.transform = `translate(${c.x - R + entry.dx * k}px, ${c.y - R + entry.dy * k}px) rotate(${c.tilt + c.a}deg)`;
+      });
+      if (!moving) entry = null;
+      frame = moving ? requestAnimationFrame(tick) : 0;
+      return;
+    }
+    let busy = !!held;
+    for (const c of caps) {
+      if (c === held) continue;
+      c.x += c.vx * dt; c.y += c.vy * dt;
+      const drag = Math.exp(-(still.matches ? 14 : 1.7) * dt);
+      c.vx *= drag; c.vy *= drag;
+      c.va += -c.a * 14 * dt; c.va *= Math.exp(-3.5 * dt); c.a += c.va * dt;   // turn back upright
+      if (Math.hypot(c.vx, c.vy) < 6) c.vx = c.vy = 0;
+      if (c.vx || c.vy || Math.abs(c.va) > .5 || Math.abs(c.a) > .5) busy = true;
+    }
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < caps.length; i++) for (let j = i + 1; j < caps.length; j++) collide(caps[i], caps[j]);
+      caps.forEach(contain);
+    }
+    caps.forEach(draw);
+    frame = busy ? requestAnimationFrame(tick) : 0;
+  }
+  const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+
+  for (const c of caps) {
+    let from = null, moved = false;
+    c.el.addEventListener('dragstart', e => e.preventDefault());
+    c.el.addEventListener('pointerdown', e => {
+      moved = false;
+      if (e.button || entry) return;
+      measure();                    // the text may have reflowed since the last layout
+      from = { x: e.clientX, y: e.clientY, cx: c.x, cy: c.y, px: e.clientX, py: e.clientY, t: e.timeStamp };
+    });
+    c.el.addEventListener('pointermove', e => {
+      if (!from) return;
+      if (!moved && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 7) return;
+      if (!moved) { moved = true; held = c; c.el.setPointerCapture(e.pointerId); c.el.style.zIndex = 2; }
+      const dt = Math.max(.004, (e.timeStamp - from.t) / 1000);
+      c.vx = c.vx * .4 + (e.clientX - from.px) / dt * .6;
+      c.vy = c.vy * .4 + (e.clientY - from.py) / dt * .6;
+      from.px = e.clientX; from.py = e.clientY; from.t = e.timeStamp;
+      c.x = from.cx + e.clientX - from.x; c.y = from.cy + e.clientY - from.y;
+      wake();
+    });
+    const drop = e => {
+      if (!from) return;
+      if (held === c) {
+        const speed = Math.hypot(c.vx, c.vy), limit = 2200;
+        if (e.timeStamp - from.t > 90) c.vx = c.vy = 0;      // paused before letting go: a drop, not a flick
+        else if (speed > limit) { c.vx *= limit / speed; c.vy *= limit / speed; }
+        c.va += c.vx * .25;
+        held = null; c.el.style.zIndex = '';
+        wake();
+      }
+      from = null;
+    };
+    c.el.addEventListener('pointerup', drop);
+    c.el.addEventListener('pointercancel', drop);
+    c.el.addEventListener('click', e => { if (moved && e.detail) e.preventDefault(); moved = false; });
+  }
+
+  layout();
+  if (!still.matches && !location.hash) {
+    entry = { start: performance.now(), dx: W > 700 ? W * .6 : 0, dy: W > 700 ? 0 : H * .6 };
+    wake();
+  }
+  const relayout = () => { if (!held) layout(); };
+  document.fonts.ready.then(relayout);
+  new ResizeObserver(() => { if (hero.clientWidth !== Math.round(W) || Math.abs(hero.clientHeight - H) > 1) relayout(); }).observe(hero);
+  route();
+})();
+</script>
+</body>
+</html>

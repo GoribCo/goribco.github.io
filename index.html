@@ -93,7 +93,7 @@ section { padding: clamp(4rem, 9vw, 7.5rem) var(--gutter); }
 
 /* Games */
 .games { background: var(--felt); color: #fff; --accent: var(--marigold); --page: var(--navy); }
-.game-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.5rem; margin-top: clamp(2rem, 5vw, 4rem); }
+.game-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem 2.5rem; margin-top: clamp(2rem, 5vw, 4rem); }
 .game { display: flex; flex-direction: column; align-items: flex-start; }
 .game > .art { width: 8.5rem; height: 8.5rem; margin-bottom: 1rem; }
 .game .about { margin: .4rem 0 .5rem; }
@@ -135,7 +135,8 @@ dialog::backdrop { background: rgb(23 32 58 / .72); }
 dialog[open] .sheet-head .cap-svg { animation: land .45s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes land { from { transform: rotate(-120deg) scale(.5); } }
 
-@media (max-width: 72rem) { .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 80rem) { .game-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 56rem) { .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 56rem) {
   .read, .code-grid { grid-template-columns: minmax(0, 1fr); }
   .name { grid-template-columns: minmax(0, 1fr); }
@@ -170,6 +171,7 @@ dialog[open] .sheet-head .cap-svg { animation: land .45s cubic-bezier(.2, 1.4, .
   <symbol id="art-cap-flick" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#ffbf1f" stroke-width="5"/><circle cx="32" cy="32" r="16" fill="none" stroke="#ffbf1f" stroke-width="5"/><circle cx="32" cy="32" r="6" fill="#fff"/></symbol>
   <symbol id="art-dice-race" viewBox="0 0 64 64"><path fill="#ffbf1f" d="M17 38h30L32 63z"/><path stroke="#b86e00" stroke-width="2" d="m24 39 13 15M40 39 27 54"/><circle cx="32" cy="10" r="9" fill="#8ee0ff"/><circle cx="23" cy="27" r="12" fill="#fff"/><circle cx="41" cy="27" r="12" fill="#ffb3cf"/></symbol>
   <symbol id="art-jutai" viewBox="0 0 64 64"><g transform="translate(32 32) rotate(25) scale(.62)"><path fill="#38bdf8" stroke="#0c4a6e" stroke-width="3" d="M0-50C17-50 21-32 19-14 17 2 14 12 15 28 16 44 10 50 0 50S-16 44-15 28C-14 12-17 2-19-14-21-32-17-50 0-50Z"/><path d="M-17-6 0-26 17-6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+  <symbol id="art-biskut-box" viewBox="-13 -13 26 26"><path d="M11 -11H-11V11H11" fill="none" stroke="#f472b6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-11" cy="-11" r="1.5" fill="#fff"/><circle cx="-11" cy="11" r="1.5" fill="#fff"/><circle cx="11" cy="-11" r="1.5" fill="#fff"/><circle cx="11" cy="11" r="1.5" fill="#fff"/><path d="M2.4 -7.6A8 8 0 1 0 7.8 1.6A3 3 0 0 1 4.6 -2A3 3 0 0 1 2.4 -7.6Z" fill="#e0a458" stroke="#b06f2a" stroke-width=".9" stroke-linejoin="round"/><circle cx="-4" cy="-3.4" r=".65" fill="#8f5519"/><circle cx="0" cy="-4.4" r=".65" fill="#8f5519"/><circle cx="-4.8" cy="0.6" r=".65" fill="#8f5519"/><circle cx="0" cy="0" r=".65" fill="#8f5519"/><circle cx="4.8" cy="0.6" r=".65" fill="#8f5519"/><circle cx="-3" cy="4.4" r=".65" fill="#8f5519"/><circle cx="3" cy="4.4" r=".65" fill="#8f5519"/></symbol>
   <symbol id="art-lucky-ludu" viewBox="0 0 64 64"><g transform="rotate(-10 32 32)"><rect x="7" y="7" width="50" height="50" rx="11" fill="#fff"/><g fill="#17203a"><circle cx="20" cy="18" r="5"/><circle cx="20" cy="32" r="5"/><circle cx="20" cy="46" r="5"/><circle cx="44" cy="18" r="5"/><circle cx="44" cy="32" r="5"/><circle cx="44" cy="46" r="5"/></g></g></symbol>
   <symbol id="art-bokoui" viewBox="0 0 64 64"><rect x="4" y="8" width="38" height="30" rx="7" fill="#fff"/><rect x="22" y="26" width="38" height="30" rx="15" fill="#ffbf1f"/><circle cx="45" cy="41" r="10" fill="#1f3f7a"/></symbol>
   <symbol id="art-bokojs" viewBox="0 0 64 64"><g fill="#fff"><rect x="6" y="6" width="52" height="14" rx="4"/><rect x="6" y="25" width="52" height="14" rx="4"/><rect x="6" y="44" width="52" height="14" rx="4"/></g><g fill="#b3203a"><circle cx="15" cy="13" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="15" cy="51" r="3"/></g></symbol>
@@ -387,6 +389,27 @@ dialog[open] .sheet-head .cap-svg { animation: land .45s cubic-bezier(.2, 1.4, .
       </div>
     </article>
 
+    <article class="project game" id="biskut-box" data-cap="#a16207" data-label="Biskut Box">
+      <svg class="art" aria-hidden="true"><use href="#art-biskut-box"/></svg>
+      <h3>Biskut Box <span lang="bn">বিস্কুট বক্স</span></h3>
+      <p class="about">Dots and boxes where a card says how many lines you draw. Close a box to win its cookie.</p>
+      <p class="players">2 to 4 players, or play the computer</p>
+      <div class="more">
+        <h4>How to play</h4>
+        <ol>
+          <li>Draw a card, from 1 to 6, and draw exactly that many lines between dots.</li>
+          <li>Close a box to win its cookie. One line can close two boxes.</li>
+          <li>Your turn ends when the card is used up, even if you just closed a box.</li>
+          <li>When every box is closed, the most cookies wins. Choose a small, medium or large board.</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://goribco.github.io/biskut-box/" aria-label="Play Biskut Box">Play</a>
+        <a class="details-link needs-js" href="#/biskut-box" aria-label="How to play Biskut Box">How to play</a>
+        <a class="source" href="https://github.com/GoribCo/biskut-box" aria-label="Biskut Box source code">Source</a>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -550,7 +573,7 @@ dialog[open] .sheet-head .cap-svg { animation: land .45s cubic-bezier(.2, 1.4, .
     const li = document.createElement('li');
     li.innerHTML = `<a class="cap" href="#/${p.id}" aria-label="${p.dataset.label}" draggable="false">${capSvg(p)}</a>`;
     list.append(li);
-    return { el: li.firstChild, x: 0, y: 0, vx: 0, vy: 0, tilt: [-9, 6, -4, 10, -7, 4, 8, -10, 5, -5, 7, -6][i % 12], a: 0, va: 0, sx: 0, sy: 0 };
+    return { el: li.firstChild, x: 0, y: 0, vx: 0, vy: 0, tilt: [-9, 6, -4, 10, -7, 4, 8, -10, 5, -5, 7, -6, 9][i % 13], a: 0, va: 0, sx: 0, sy: 0 };
   });
   let W, H, R, topEdge, wall, held = null, frame = 0, last = 0, entry = null;
 
